@@ -1,0 +1,6 @@
+bin/
+obj/
+.vs/
+src/CourseProject.Server/data/
+keys.db
+keys.db-*

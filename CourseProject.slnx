@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/CourseProject.Client/CourseProject.Client.csproj" />
+    <Project Path="src/CourseProject.ConsoleClient/CourseProject.ConsoleClient.csproj" />
+    <Project Path="src/CourseProject.Server/CourseProject.Server.csproj" />
+    <Project Path="src/CryptographicAlgorithms/CryptographicAlgorithms.csproj" />
+  </Folder>
+</Solution>
