@@ -8,7 +8,6 @@ public enum FileCipherAlgorithm
     Rc6
 }
 
-// Application-level policy. The low-level ciphers retain their full parameter ranges.
 public static class FileEncryptionFactory
 {
     public const int KeySize = 16;

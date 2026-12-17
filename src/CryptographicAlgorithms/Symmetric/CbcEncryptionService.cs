@@ -74,8 +74,6 @@ public sealed class CbcEncryptionService
         return data.AsSpan(0, data.Length - padding).ToArray();
     }
 
-    // Format is unchanged: IV followed by CBC ciphertext with PKCS#7 padding.
-    // Streams are owned by the caller and remain open.
     public async Task EncryptAsync(Stream input, Stream output, CancellationToken cancellationToken = default)
     {
         ValidateStreams(input, output);
@@ -115,8 +113,6 @@ public sealed class CbcEncryptionService
         }
     }
 
-    // A failed or cancelled operation may leave partial output. Use a temporary file
-    // and publish it only after successful completion. CBC does not authenticate data.
     public async Task DecryptAsync(Stream input, Stream output, CancellationToken cancellationToken = default)
     {
         ValidateStreams(input, output);
@@ -144,7 +140,6 @@ public sealed class CbcEncryptionService
             for (var offset = 0; offset < count; offset += blockSize)
             {
                 cancellationToken.ThrowIfCancellationRequested();
-                // Keep the most recent block until EOF, so padding is never written.
                 if (hasPending)
                 {
                     pending.AsSpan().CopyTo(decrypted.AsSpan(written, blockSize));

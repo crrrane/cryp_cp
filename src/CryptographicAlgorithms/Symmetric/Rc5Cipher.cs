@@ -49,7 +49,6 @@ public sealed class Rc5Cipher : ISymmetricCipher
 
     public void SetKey(ReadOnlySpan<byte> key)
     {
-        // Cipher arithmetic intentionally wraps modulo the word size.
         unchecked
         {
             if (key.Length > MaxKeyLength) throw new ArgumentException($"Key must not exceed {MaxKeyLength} bytes.", nameof(key));
@@ -88,7 +87,6 @@ public sealed class Rc5Cipher : ISymmetricCipher
 
     public void EncryptBlock(ReadOnlySpan<byte> input, Span<byte> output)
     {
-        // Cipher arithmetic intentionally wraps modulo the word size.
         unchecked
         {
             var s = Prepare(input, output);
@@ -109,7 +107,6 @@ public sealed class Rc5Cipher : ISymmetricCipher
 
     public void DecryptBlock(ReadOnlySpan<byte> input, Span<byte> output)
     {
-        // Cipher arithmetic intentionally wraps modulo the word size.
         unchecked
         {
             var s = Prepare(input, output);
